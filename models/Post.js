@@ -43,6 +43,7 @@ const Post = sequelize.define('Post', {
     },
 }, {
     timestamps: true, // Optional: manage createdAt and updatedAt
+    //schema: 'adobepulse'
 });
 
 // Sync model with the database
