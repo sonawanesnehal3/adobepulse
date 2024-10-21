@@ -1,6 +1,7 @@
 const express = require('express');
 const { Post } = require('../models/Post');
 const postController = require('../controllers/postController');
+const communityService = require('../services/communityService');
 
 const router = express.Router();
 
@@ -38,5 +39,14 @@ router.get('/', async (req, res) => {
 });
 
 router.post('/sync-posts', postController.syncPosts); // Ensure this route matches your API structure
+
+router.get('/community', async (req, res) => {
+    try {
+        const posts = await communityService.getCommunityData(req.query.product);
+        res.status(200).json(posts);
+    } catch (error) {
+        res.status(500).json({ error: error.message });
+    }
+});
 
 module.exports = router;
