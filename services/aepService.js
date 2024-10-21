@@ -15,7 +15,7 @@ let QUERY_PARAMS_EVENTS = "?schema.name=_xdm.context.experienceevent&relatedSche
 const AEP_URL = "https://platform.adobe.io/data/core/ups/access/entities";
 const SANDBOX = "xlg-prod";
 
-const FILTERED_OUT_PRODUCTS = ["TEAM", "LIGHTROOM_MOBILE", "EDU"];
+const FILTERED_OUT_PRODUCTS = ["TEAM", "EDU", "CCSN", "STOCK"];
 
 const aepService = {
     EXPIRY_TIME: 0,
@@ -58,16 +58,17 @@ const aepService = {
             let guids = data.entity._adobe_corpnew.memberAccountGUID;
 
             let appUsageKey = Object.keys(guids).find(key => guids[key].appUsage);
-            let appUsage = Object.keys(guids[appUsageKey].appUsage);
+            let appUsage = appUsageKey ? Object.keys(guids[appUsageKey].appUsage) : [];
 
             let modelsAndScoresKey = Object.keys(guids).find(key => guids[key].modelsAndScores);
-            let skuActions = guids[modelsAndScoresKey].modelsAndScores.SKU_Rank_V4.actions;
-            let skuProducts = skuActions
+            let skuProducts = [];
+            if (modelsAndScoresKey) {
+                let skuActions = guids[modelsAndScoresKey].modelsAndScores.SKU_Rank_V4.actions;
+                skuProducts = skuActions
                                 .sort((a, b) => a.rank - b.rank)
                                 .map(p => p.action)
                                 .filter(p => !FILTERED_OUT_PRODUCTS.includes(p));
-        
-            //console.log('skuActions:', products);
+            }
             return {skuProducts, appUsage};
 
         } catch(error) {

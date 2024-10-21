@@ -12,6 +12,9 @@ const COMMUNITY_BOARDS = {
     AFTER_EFFECTS: "ct-after-effects",
     EXPRESS: "ct-adobe-express",
     LIGHTROOM: "ct-lightroom",
+    FRESCO: "ct-Fresco",
+    ACROBAT_MOBILE: "ct-acrobat-reader-mobile",
+    SUBSTANCE_3D: "ct-adobe-substance-3d-viewer-beta"
 };
 
 const communityService = {
