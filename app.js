@@ -7,7 +7,7 @@ const aepRoutes = require('./routes/aepRoutes');
 const cors = require('cors');
 
 const app = express();
-const PORT = process.env.PORT || 3000;
+const PORT = process.env.PORT || 3005;
 
 // Enable CORS
 app.use(cors());
